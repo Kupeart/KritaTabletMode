@@ -4,6 +4,10 @@ A touch- and pen-first interface for Krita on Android tablets (built and tested 
 
 This repository holds only the changes, not the whole Krita source. They apply on top of Krita commit `57d0c750a094b1ad6b18227daed83d11f40837a6` (branch `krita/6.0`, listed in `BASE_COMMIT`).
 
+## Download
+
+The arm64 debug APK is on the [Releases page](https://github.com/Kupeart/KritaTabletMode/releases/latest) (`krita-tablet-mode-arm64-v8a-debug.apk`, about 183 MB). It installs beside the regular Krita (package `org.krita.debug`). On the tablet, allow installs from your browser or file manager first.
+
 ## What is here
 
 - `plugins/extensions/tabletmode/` is the plugin (Qt Widgets, one class per area: top bar, side strip, layers, brushes, timeline, references, settings, and more). `PORTING.md` lists what was ported from the earlier Python plugin and what differs on purpose.
