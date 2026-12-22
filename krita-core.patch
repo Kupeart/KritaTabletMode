@@ -1,0 +1,67 @@
+diff --git a/libs/image/kis_warptransform_worker.cc b/libs/image/kis_warptransform_worker.cc
+index 1d7411e..c3bbe18 100644
+--- a/libs/image/kis_warptransform_worker.cc
++++ b/libs/image/kis_warptransform_worker.cc
+@@ -223,6 +223,14 @@ void KisWarpTransformWorker::run(KisPaintDeviceSP srcDev, KisPaintDeviceSP dstDe
+ {
+     KIS_SAFE_ASSERT_RECOVER_RETURN(*srcDev->colorSpace() == *dstDev->colorSpace());
+ 
++    // No points yet (custom points mode before the first one is placed): nothing moves, so the
++    // result is the source itself. Returning with the destination left empty made the whole layer
++    // vanish from the preview until a point was placed.
++    if (m_origPoint.isEmpty() && m_transfPoint.isEmpty()) {
++        dstDev->makeCloneFromRough(srcDev, srcDev->extent());
++        return;
++    }
++
+     if (!m_warpMathFunction ||
+         m_origPoint.isEmpty() ||
+         m_origPoint.size() != m_transfPoint.size()) {
+diff --git a/packaging/android/apk/AndroidManifest.xml b/packaging/android/apk/AndroidManifest.xml
+index 553aff4..dfdc25a 100644
+--- a/packaging/android/apk/AndroidManifest.xml
++++ b/packaging/android/apk/AndroidManifest.xml
+@@ -139,6 +139,31 @@
+ 
+         <activity android:name="org.qtproject.qt5.android.bindings.QtActivity" />
+ 
++        <!-- Tablet Mode: "From web" references (a browser to collect pictures); pictures and links shared
++             from other apps land here too -->
++        <activity android:name="org.krita.android.WebRefActivity"
++                  android:label="Krita references"
++                  android:theme="@android:style/Theme.Material.NoActionBar"
++                  android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
++                  android:windowSoftInputMode="adjustResize"
++                  android:exported="true">
++            <intent-filter>
++                <action android:name="android.intent.action.SEND" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <data android:mimeType="image/*" />
++            </intent-filter>
++            <intent-filter>
++                <action android:name="android.intent.action.SEND_MULTIPLE" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <data android:mimeType="image/*" />
++            </intent-filter>
++            <intent-filter>
++                <action android:name="android.intent.action.SEND" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <data android:mimeType="text/plain" />
++            </intent-filter>
++        </activity>
++
+         <service android:name=".android.DocumentSaverService"
+             android:foregroundServiceType="shortService"
+             android:exported="false">
+diff --git a/plugins/extensions/CMakeLists.txt b/plugins/extensions/CMakeLists.txt
+index e9ba03f..9c7c08e 100644
+--- a/plugins/extensions/CMakeLists.txt
++++ b/plugins/extensions/CMakeLists.txt
+@@ -17,6 +17,7 @@ add_subdirectory( qmic )
+ add_subdirectory( buginfo )
+ add_subdirectory( samplescreencolor )
+ add_subdirectory( dbexplorer )
++add_subdirectory( tabletmode )
+ 
+ if (ANDROID)
+     add_subdirectory( spensettings )

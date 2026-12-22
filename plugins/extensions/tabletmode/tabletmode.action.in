@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ActionCollection version="2" name="Krita">
+  <Actions category="Krita">
+    <text>Tablet Mode</text>
+
+    <Action name="tablet_mode_toggle">
+      <icon></icon>
+      <text>Tablet Mode</text>
+      <whatsThis></whatsThis>
+      <toolTip>Clean touch-friendly layout for drawing on a tablet</toolTip>
+      <iconText>Tablet Mode</iconText>
+      <activationFlags>0</activationFlags>
+      <activationConditions>0</activationConditions>
+      <shortcut>@TM_SHORTCUT@</shortcut>
+      <isCheckable>true</isCheckable>
+      <statusTip></statusTip>
+    </Action>
+  </Actions>
+</ActionCollection>

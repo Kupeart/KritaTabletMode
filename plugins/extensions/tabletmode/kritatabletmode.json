@@ -1,0 +1,9 @@
+{
+    "Id": "Tablet Mode",
+    "Type": "Service",
+    "X-KDE-Library": "kritatabletmode",
+    "X-KDE-ServiceTypes": [
+        "Krita/ViewPlugin"
+    ],
+    "X-Krita-Version": "28"
+}

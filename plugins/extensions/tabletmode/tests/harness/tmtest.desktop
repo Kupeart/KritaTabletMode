@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=tmtest
+X-Python-2-Compatible=false
+Name=Tablet Mode test runner
+Comment=Runs the test module named in TM_TEST, prints PASS/FAIL lines, then quits Krita
